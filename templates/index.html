@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Assistant</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ff6a00, #ee0979, #00c6ff, #7f00ff);
+            background-size: 400% 400%;
+            animation: bg 10s ease infinite;
+        }
+
+        @keyframes bg {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(15px);
+            color: white;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .menu-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .menu-btn:hover {
+            background: white;
+            color: black;
+            transform: translateX(5px);
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 700px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(18px);
+            border-radius: 25px;
+            padding: 35px;
+            color: white;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        textarea,
+        input {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            outline: none;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #ffe600;
+            transform: scale(1.03);
+        }
+
+        .output-box {
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 150px;
+            white-space: pre-line;
+            overflow-y: auto;
+        }
+
+        .theme-toggle {
+            margin-top: auto;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .dark-mode {
+            background: #111 !important;
+        }
+
+        .dark-mode .card,
+        .dark-mode .sidebar {
+            background: rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>🤖 AI Tools</h2>
+
+        <button class="menu-btn" onclick="setMode('chat')">
+            💬 Chat Tutor
+        </button>
+
+        <button class="menu-btn" onclick="setMode('notes')">
+            📝 Notes Generator
+        </button>
+
+        <button class="menu-btn" onclick="setMode('quiz')">
+            ❓ Quiz Generator
+        </button>
+
+        <button class="menu-btn" onclick="setMode('summary')">
+            📚 Summary Generator
+        </button>
+
+        <button class="theme-toggle" onclick="toggleTheme()">
+            🌙 Toggle Theme
+        </button>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <div class="card">
+
+            <h1 id="title">💬 Chat Tutor</h1>
+
+            <p class="subtitle">
+                Ask anything and get AI generated answers instantly
+            </p>
+
+            <input type="text" id="question"
+                placeholder="Type your topic or question...">
+
+            <button class="action-btn" onclick="processAI()">
+                Generate
+            </button>
+
+            <div class="output-box">
+                <p id="answer">
+✨ Your AI result will appear here...
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        let currentMode = "chat";
+
+        function setMode(mode) {
+
+            currentMode = mode;
+
+            let title = document.getElementById("title");
+
+            if (mode === "chat") {
+                title.innerText = "💬 Chat Tutor";
+            }
+
+            else if (mode === "notes") {
+                title.innerText = "📝 Notes Generator";
+            }
+
+            else if (mode === "quiz") {
+                title.innerText = "❓ Quiz Generator";
+            }
+
+            else if (mode === "summary") {
+                title.innerText = "📚 Summary Generator";
+            }
+
+        }
+
+
+        async function processAI() {
+
+            let q = document.getElementById("question").value;
+            let ans = document.getElementById("answer");
+
+            if (q.trim() === "") {
+                ans.innerText = "⚠️ Please type something!";
+                return;
+            }
+
+            ans.innerText = "🤖 Processing...";
+
+            try {
+
+                let response = await fetch("/" + currentMode, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        question: q,
+                        topic: q,
+                        text: q
+
+                    })
+
+                });
+
+                let data = await response.json();
+
+                if (data.answer) {
+                    ans.innerText = data.answer;
+                }
+
+                else if (data.notes) {
+                    ans.innerText = data.notes;
+                }
+
+                else if (data.quiz) {
+                    ans.innerText = data.quiz;
+                }
+
+                else if (data.summary) {
+                    ans.innerText = data.summary;
+                }
+
+            }
+
+            catch (error) {
+
+                ans.innerText = "❌ Error connecting to Flask backend";
+
+            }
+
+        }
+
+
+        function toggleTheme() {
+
+            document.body.classList.toggle("dark-mode");
+
+        }
+
+
+        // ENTER SUPPORT
+
+        document.getElementById("question")
+            .addEventListener("keypress", function (event) {
+
+                if (event.key === "Enter") {
+
+                    processAI();
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>

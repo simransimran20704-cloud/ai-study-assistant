@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chat Assistant</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: radial-gradient(circle at top, #1a1a40, #0f0c29);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 🌐 MAIN APP CONTAINER */
+        .app {
+            width: 90%;
+            max-width: 420px;
+            height: 90vh;
+            background: #0d0d0d;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(90deg, #00c6ff, #7f00ff);
+            padding: 15px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .header i {
+            margin-right: 8px;
+        }
+
+        /* CHAT BOX */
+        .chat-box {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #0b0b0b;
+        }
+
+        .message {
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 15px;
+            max-width: 75%;
+            font-size: 14px;
+            animation: pop 0.2s ease;
+        }
+
+        @keyframes pop {
+            from {transform: scale(0.9); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        .user {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .bot {
+            background: #1f1f1f;
+            color: white;
+            border-bottom-left-radius: 5px;
+        }
+
+        /* INPUT AREA */
+        .input-area {
+            display: flex;
+            padding: 10px;
+            background: #111;
+            border-top: 1px solid #222;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            background: #222;
+            color: white;
+        }
+
+        button {
+            margin-left: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #00c6ff, #7f00ff);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        /* 📱 RESPONSIVE DESIGN */
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .app {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <div class="header">
+        <i class="fa-solid fa-robot"></i> AI Chat Assistant
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">👋 Hello! Ask me anything.</div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput");
+    let text = input.value.trim();
+    if (text === "") return;
+
+    let chatBox = document.getElementById("chatBox");
+
+    // user message
+    let userMsg = document.createElement("div");
+    userMsg.className = "message user";
+    userMsg.innerText = text;
+    chatBox.appendChild(userMsg);
+
+    // bot reply
+    setTimeout(() => {
+        let botMsg = document.createElement("div");
+        botMsg.className = "message bot";
+        botMsg.innerText = "🤖 Processing: " + text;
+
+        chatBox.appendChild(botMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }, 600);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>

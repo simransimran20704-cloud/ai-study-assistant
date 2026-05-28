@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About - AI Study Assistant</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: radial-gradient(circle at top, #1a1a40, #0f0c29);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        /* MAIN CARD */
+        .card {
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 25px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #00c6ff;
+        }
+
+        .section p {
+            font-size: 14px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* FEATURES BOX */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .feature {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* BACK BUTTON */
+        .btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #00c6ff, #7f00ff);
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 500px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🤖 About AI Study Assistant</h1>
+    <p class="subtitle">Your smart learning companion</p>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-circle-info"></i> What is this?</h2>
+        <p>
+            AI Study Assistant is a smart web application designed to help students
+            ask questions, get instant responses, and improve learning experience.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-bolt"></i> Features</h2>
+
+        <div class="features">
+            <div class="feature">⚡ Fast Responses</div>
+            <div class="feature">📚 Study Help</div>
+            <div class="feature">🤖 AI Chat UI</div>
+            <div class="feature">📱 Mobile Friendly</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-code"></i> Tech Stack</h2>
+        <p>
+            Built using Flask (Python), HTML, CSS, and JavaScript with a modern UI design.
+        </p>
+    </div>
+
+    <a href="/" class="btn">⬅ Back to Chat</a>
+
+</div>
+
+</body>
+</html>
